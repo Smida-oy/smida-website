@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-iosevka-charon), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-iosevka-charon-mono), ui-monospace, monospace;
+
+  --color-smida-blue:   #0a08a0;
+  --color-grey:         #d2d0cc;
+  --color-light-grey:   #efefef;
+  --color-black:        #1A1A1A;
+  --color-white:        #FFFFFF;
+  --color-accent-green: #22b573;
+}
+
+/* Tailwind 4's @theme can clobber --font-sans/--font-mono later in the
+   cascade. Apply the font family directly so the page never silently falls
+   back to a system sans-serif. */
+html, body {
+  font-family: var(--font-iosevka-charon), system-ui, -apple-system, sans-serif;
+}
+
+/* Monospaced utility for eyebrow labels */
+.font-eyebrow {
+  font-family: var(--font-iosevka-charon-mono), ui-monospace, monospace;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Case-examples carousel: card height adapts to viewport so the longest
+   case body fits without overflow at narrow widths. */
+.case-card-frame {
+  height: 360px;
+}
+@media (min-width: 640px) {
+  .case-card-frame {
+    height: 280px;
+  }
+}
+@media (min-width: 1024px) {
+  .case-card-frame {
+    height: 220px;
+  }
+}
